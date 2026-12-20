@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Study AI Pro | منصة المذاكرة الذكية</title>
+  <style>
+    :root{--bg:#090d16;--surface:#111827;--surface2:#1f2937;--border:#2d3748;--text:#f9fafb;--muted:#9ca3af;--study:#10b981;--break:#f59e0b;--accent:#38bdf8;--purple:#a855f7}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.6;padding:24px 16px 64px}.wrap{max-width:920px;margin:auto;display:grid;gap:20px}header,.card,.stat{background:var(--surface);border:1px solid var(--border);border-radius:18px}.card{padding:22px}header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:16px 20px}h1,h3,h4,p{margin:0}button,input,select{font:inherit}button{border:0;border-radius:11px;padding:10px 16px;font-weight:700;cursor:pointer}button:hover{filter:brightness(1.08)}input,select{background:var(--bg);border:1px solid var(--border);color:var(--text);border-radius:10px;padding:10px 12px}.study{background:var(--study);color:#06261d}.break{background:var(--break);color:#3e1a03}.secondary{background:var(--surface2);color:var(--text);border:1px solid var(--border)}.pro{background:linear-gradient(135deg,#9333ea,#2563eb);color:#fff}.pill{display:inline-flex;align-items:center;border-radius:999px;padding:5px 12px;background:var(--surface2);color:var(--muted);border:1px solid var(--border);font-size:.82rem}.timer{text-align:center;background:radial-gradient(circle at top,#172033,var(--surface) 75%)}.timerValue{font-size:clamp(3rem,8vw,4.6rem);font-weight:800;font-variant-numeric:tabular-nums;direction:ltr;margin:10px}.subject{width:min(390px,100%);text-align:center}.controls{display:flex;justify-content:center;flex-wrap:wrap;gap:10px}.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}.stat{padding:16px}.statLabel{color:var(--muted);font-size:.85rem}.statValue{font-size:1.4rem;font-weight:800}.bar{height:11px;background:var(--bg);border:1px solid var(--border);border-radius:999px;overflow:hidden;margin:10px 0}.fill{height:100%;width:0;background:linear-gradient(90deg,var(--study),var(--accent));transition:.3s}.tabs{display:flex;flex-wrap:wrap;gap:8px;border-bottom:1px solid var(--border);padding-bottom:14px;margin-bottom:16px}.tab{background:var(--bg);color:var(--muted);border:1px solid var(--border)}.tab.active{background:var(--accent);color:#07131e}.panel{display:none}.panel.active{display:block}.chat{height:300px;overflow:auto;background:var(--bg);border:1px solid var(--border);border-radius:13px;padding:14px;display:flex;flex-direction:column;gap:10px;margin:12px 0}.message{max-width:85%;padding:10px 14px;border-radius:13px;white-space:pre-wrap}.message.ai{align-self:flex-end;background:var(--surface2);border:1px solid var(--border)}.message.user{align-self:flex-start;background:#2563eb}.chatRow{display:flex;gap:8px}.chatRow input{flex:1;min-width:150px}.row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.list{background:var(--bg);border:1px solid var(--border);border-radius:11px;padding:11px 13px;margin-top:9px}.done{text-decoration:line-through;color:var(--muted)}.modalBg{display:none;position:fixed;inset:0;background:#000b;z-index:20;align-items:center;justify-content:center;padding:16px}.modal{max-width:440px;width:100%;background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:22px;display:grid;gap:12px}.options{display:grid;gap:8px}.option{text-align:right;border:1px solid var(--border);background:var(--surface2);color:var(--text)}.correct{background:#065f46!important}.wrong{background:#991b1b!important}.muted{color:var(--muted)}@media(max-width:600px){body{padding:12px 10px 40px}.card{padding:16px}.chatRow{flex-wrap:wrap}.chatRow input{width:100%}}
+  </style>
+</head>
+<body>
+<main class="wrap">
+  <header><div class="row"><h1>⏱️ Study AI Pro</h1><span class="pill" id="streak">🔥 0 يوم متتالي</span></div><span class="pill" id="plan">خطة FREE • 5 Credits</span></header>
+  <section class="card timer">
+    <span class="pill" id="status">متوقف حالياً</span>
+    <div class="timerValue" id="timer">00:00:00</div>
+    <input class="subject" id="subject" placeholder="اسم المادة (مثلاً: علوم أو جبر)">
+    <div class="controls" style="margin-top:14px">
+      <button class="study" onclick="startMode('study')">▶ بدء مذاكرة</button>
+      <button class="break" onclick="startMode('break')">☕ بدء استراحة</button>
+      <button class="secondary" onclick="pause()">⏸ إيقاف وحفظ</button>
+    </div>
+  </section>
+  <section class="grid2">
+    <div class="card"><div class="row"><h3>🎯 الهدف اليومي</h3><span id="goalText">0.0 / 4 ساعات</span></div><div class="bar"><div class="fill" id="goalBar"></div></div></div>
+    <div class="card"><div class="row"><h3 id="level">🏅 المستوى 1: مبتدئ</h3><span id="xp">0 XP</span></div><div class="bar"><div class="fill" id="xpBar" style="background:linear-gradient(90deg,#f59e0b,#a855f7)"></div></div></div>
+  </section>
+  <section class="stats">
+    <div class="stat"><div class="statLabel">إجمالي المذاكرة</div><div class="statValue" id="totalStudy" style="color:var(--study)">00:00:00</div></div>
+    <div class="stat"><div class="statLabel">إجمالي الاستراحة</div><div class="statValue" id="totalBreak" style="color:var(--break)">00:00:00</div></div>
+    <div class="stat"><div class="statLabel">نسبة التركيز</div><div class="statValue" id="ratio" style="color:var(--accent)">0 : 0</div></div>
+  </section>
+  <section class="card">
+    <div class="tabs"><button class="tab active" onclick="tab('tutor',this)">🤖 المساعد</button><button class="tab" onclick="tab('planner',this)">📅 خطة ذكية</button><button class="tab" onclick="tab('quiz',this)">📝 اختبار</button><button class="tab" onclick="tab('log',this)">📊 السجل</button></div>
+    <div id="tutor" class="panel active">
+      <div class="row"><span class="muted">اسأل مساعد المذاكرة وأضف مفتاح Gemini API</span><button class="secondary" onclick="openKey()">🔑 API Key</button></div>
+      <div class="chat" id="chat"></div>
+      <div class="chatRow"><input id="question" placeholder="اكتب سؤالك هنا..." onkeydown="if(event.key==='Enter')ask()"><button class="study" id="send" onclick="ask()">إرسال (1 Credit)</button></div>
+    </div>
+    <div id="planner" class="panel"><p class="muted">اكتب المواد والوقت المتاح لتوليد خطة مذاكرة.</p><div class="chatRow" style="margin-top:10px"><input id="planInput" placeholder="مثلاً: امتحان علوم وجبر ومعايا 3 ساعات"><button class="study" onclick="makePlan()">✨ أنشئ الخطة</button></div><div id="tasks"></div></div>
+    <div id="quiz" class="panel"><p class="muted">اكتب اسم الدرس أو المادة لعمل اختبار من 4 أسئلة.</p><div class="chatRow" style="margin-top:10px"><input id="topic" placeholder="مثلاً: الحملة الفرنسية على مصر"><button class="study" onclick="makeQuiz()">🎯 ابدأ الاختبار</button></div><div id="quizBox"></div></div>
+    <div id="log" class="panel"><h4>📋 جلسات اليوم</h4><div id="sessions"></div></div>
+  </section>
+</main>
+<div class="modalBg" id="keyModal"><div class="modal"><h3>🔑 مفتاح Gemini API</h3><input id="apiKey" type="password" placeholder="AIzaSy..."><div class="row"><button class="study" onclick="saveKey()">حفظ</button><button class="secondary" onclick="closeKey()">إغلاق</button></div></div></div>
+<script>
+const KEY='study_ai_pro_v1';
+const ranks=['مبتدئ','مثابر','مجتهد','متفوق','نجم المذاكرة','عبقري','أسطورة المذاكرة'];
+const defaults={study:0,break:0,xp:0,streak:0,last:'',sessions:[],tasks:[],chat:[{role:'ai',text:'أهلاً بيك يا بطل! اكتب اسم المادة وابدأ المذاكرة، أو اسألني هنا في أي درس.'}],credits:5,apiKey:'',mode:null,start:null};
+let s={...defaults,...JSON.parse(localStorage.getItem(KEY)||'{}')};
+function save(){localStorage.setItem(KEY,JSON.stringify(s))}
+function fmt(n){n=Math.max(0,Math.floor(n));return [Math.floor(n/3600),Math.floor(n%3600/60),n%60].map(v=>String(v).padStart(2,'0')).join(':')}
+function live(){return s.mode&&s.start?Math.floor((Date.now()-s.start)/1000):0}
+function commit(){if(!s.mode||!s.start)return;let n=live();if(n>=1){let name=document.querySelector('#subject').value.trim()||(s.mode==='study'?'مذاكرة عامة':'استراحة');if(s.mode==='study'){s.study+=n;s.xp+=Math.floor(n/60)*10;updateStreak()}else s.break+=n;s.sessions.unshift({type:s.mode,sec:n,name,time:new Date().toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'})})}s.mode=null;s.start=null;save()}
+function updateStreak(){let today=new Date().toDateString(),y=new Date(Date.now()-86400000).toDateString();if(s.last!==today){s.streak=s.last===y?s.streak+1:1;s.last=today}}
+function startMode(mode){if(s.mode===mode)return;commit();s.mode=mode;s.start=Date.now();save()}
+function pause(){commit();render()}
+function render(){
+ let n=live(),study=s.study+(s.mode==='study'?n:0),rest=s.break+(s.mode==='break'?n:0);
+ document.querySelector('#timer').textContent=fmt(n);document.querySelector('#status').textContent=s.mode?('جاري احتساب '+(s.mode==='study'?'المذاكرة':'الاستراحة')+'...'):'متوقف حالياً';
+ document.querySelector('#totalStudy').textContent=fmt(study);document.querySelector('#totalBreak').textContent=fmt(rest);document.querySelector('#ratio').textContent=rest?`${(study/rest).toFixed(1)} : 1`:'0 : 0';
+ let xp=s.xp+(s.mode==='study'?Math.floor(n/60)*10:0),lvl=Math.floor(xp/500)+1,rank=ranks[Math.min(ranks.length-1,lvl-1)],inside=xp%500;
+ document.querySelector('#xp').textContent=xp+' XP';document.querySelector('#level').textContent=`🏅 المستوى ${lvl}: ${rank}`;document.querySelector('#xpBar').style.width=(inside/500*100)+'%';document.querySelector('#streak').textContent=`🔥 ${s.streak} يوم متتالي`;
+ document.querySelector('#goalBar').style.width=Math.min(100,study/14400*100)+'%';document.querySelector('#goalText').textContent=(study/3600).toFixed(1)+' / 4 ساعات';
+ document.querySelector('#plan').textContent=`خطة FREE • ${s.credits} Credits`;
+ document.querySelector('#sessions').innerHTML=s.sessions.length?s.sessions.map(x=>`<div class="list"><b>${x.type==='study'?'🟢 مذاكرة':'🟠 استراحة'}:</b> ${x.name} (${Math.max(1,Math.round(x.sec/60))} د) <span class="muted">${x.time}</span></div>`).join(''):'<div class="muted">لا توجد جلسات مسجلة اليوم.</div>';
+}
+function tab(id,btn){document.querySelectorAll('.panel').forEach(x=>x.classList.remove('active'));document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));document.querySelector('#'+id).classList.add('active');btn.classList.add('active')}
+function openKey(){document.querySelector('#keyModal').style.display='flex';document.querySelector('#apiKey').value=s.apiKey}
+function closeKey(){document.querySelector('#keyModal').style.display='none'}
+function saveKey(){s.apiKey=document.querySelector('#apiKey').value.trim();save();closeKey()}
+async function ai(prompt){if(!s.apiKey){openKey();throw Error('API key missing')}let r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${encodeURIComponent(s.apiKey)}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({contents:[{role:'user',parts:[{text:prompt}]}]})});let d=await r.json();return d?.candidates?.[0]?.content?.parts?.[0]?.text||d?.error?.message||'حدث خطأ في الاتصال'}
+function spend(){if(s.credits<=0){alert('رصيد الـ Credits انتهى. أضف API Key واستخدم خطة مجانية.');return false}s.credits--;save();render();return true}
+function drawChat(){let c=document.querySelector('#chat');c.innerHTML=s.chat.map(m=>`<div class="message ${m.role==='user'?'user':'ai'}"></div>`).join('');[...c.children].forEach((el,i)=>el.textContent=s.chat[i].text);c.scrollTop=c.scrollHeight}
+async function ask(){let q=document.querySelector('#question'),text=q.value.trim();if(!text)return;if(!spend())return;q.value='';s.chat.push({role:'user',text});drawChat();try{s.chat.push({role:'ai',text:await ai('أجب باللغة العربية المصرية باختصار وبوضوح: '+text)});save();drawChat()}catch(e){s.chat.push({role:'ai',text:'أضف مفتاح Gemini API أولاً.'});drawChat()}}
+async function makePlan(){let goal=document.querySelector('#planInput').value.trim();if(!goal||!spend())return;try{let raw=await ai('أنشئ خطة JSON فقط هكذا [{"title":"مذاكرة علوم","minutes":45,"type":"study"},{"title":"استراحة","minutes":10,"type":"break"}]. الهدف: '+goal);raw=raw.replace(/```json|```/g,'').trim();let items=JSON.parse(raw);s.tasks=items.map((x,i)=>({id:i,title:x.title,minutes:x.minutes||30,type:x.type||'study',done:false}));save();renderTasks()}catch(e){alert('تعذر توليد الخطة')}}
+function renderTasks(){document.querySelector('#tasks').innerHTML=s.tasks.length?s.tasks.map(t=>`<div class="list ${t.done?'done':''}"><label><input type="checkbox" ${t.done?'checked':''} onchange="toggleTask(${t.id})"> <b>${t.title}</b> (${t.minutes} دقيقة)</label> <button class="study" onclick="startTask(${t.id})">▶ ابدأ</button></div>`).join(''):''}
+function toggleTask(id){let t=s.tasks.find(x=>x.id===id);if(t)t.done=!t.done;save();renderTasks()}
+function startTask(id){let t=s.tasks.find(x=>x.id===id);if(!t)return;document.querySelector('#subject').value=t.title;startMode(t.type==='break'?'break':'study')}
+async function makeQuiz(){let topic=document.querySelector('#topic').value.trim();if(!topic||!spend())return;try{let raw=await ai('أنشئ 4 أسئلة اختيار من متعدد JSON فقط هكذا [{"q":"السؤال؟","options":["1","2","3","4"],"answer":0}] حول: '+topic);raw=raw.replace(/```json|```/g,'').trim();let qs=JSON.parse(raw),box=document.querySelector('#quizBox');box.innerHTML=qs.map((x,i)=>`<div class="card" style="margin-top:12px"><b>س${i+1}: ${x.q}</b><div class="options">${x.options.map((o,j)=>`<button class="option" onclick="checkAnswer(this,${j},${x.answer},${i})">${o}</button>`).join('')}</div></div>`).join('')}catch(e){alert('تعذر توليد الاختبار')}}
+function checkAnswer(btn,ch,ans,i){let buttons=btn.parentElement.querySelectorAll('button');buttons.forEach((b,j)=>{b.disabled=true;if(j===ans)b.classList.add('correct');else if(j===ch)b.classList.add('wrong')});if(ch===ans){s.xp+=25;save();render()}}
+drawChat();render();setInterval(render,1000);
+</script>
+</body>
+</html>
